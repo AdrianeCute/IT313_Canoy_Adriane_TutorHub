@@ -1,4 +1,6 @@
+
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 
 import SessionsScreen from '../screens/SessionsScreen';
 import MyBookingsScreen from '../screens/MyBookingsScreen';
@@ -19,24 +21,44 @@ export default function TabNavigator() {
         headerTitleAlign: 'center',
         tabBarActiveTintColor: '#2563EB',
         tabBarInactiveTintColor: '#777777',
+        tabBarStyle: {
+          height: 65,
+          paddingBottom: 8,
+          paddingTop: 5,
+        },
       }}
     >
       <Tab.Screen
         name="Sessions"
         component={SessionsScreen}
-        options={{ title: 'Sessions' }}
+        options={{
+          title: 'Sessions',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="book-outline" size={size} color={color} />
+          ),
+        }}
       />
 
       <Tab.Screen
         name="MyBookings"
         component={MyBookingsScreen}
-        options={{ title: 'My Bookings' }}
+        options={{
+          title: 'My Bookings',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="calendar-outline" size={size} color={color} />
+          ),
+        }}
       />
 
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
-        options={{ title: 'Profile' }}
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="person-outline" size={size} color={color} />
+          ),
+        }}
       />
     </Tab.Navigator>
   );
