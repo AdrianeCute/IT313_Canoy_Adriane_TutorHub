@@ -39,3 +39,11 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+.env
+
+# Local source backup
+TutorHub-source.zip
+
+# Local source backup
+TutorHub-source.zip
