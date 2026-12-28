@@ -1,4 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 type ProfileState = {
   photoUri: string | null;
@@ -6,10 +8,18 @@ type ProfileState = {
   clearPhoto: () => void;
 };
 
-export const useProfileStore = create<ProfileState>((set) => ({
-  photoUri: null,
+export const useProfileStore = create<ProfileState>()(
+  persist(
+    (set) => ({
+      photoUri: null,
 
-  setPhotoUri: (uri) => set({ photoUri: uri }),
+      setPhotoUri: (uri) => set({ photoUri: uri }),
 
-  clearPhoto: () => set({ photoUri: null }),
-}));
+      clearPhoto: () => set({ photoUri: null }),
+    }),
+    {
+      name: 'tutorhub-profile',
+      storage: createJSONStorage(() => AsyncStorage),
+    }
+  )
+);
